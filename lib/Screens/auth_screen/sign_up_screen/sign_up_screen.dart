@@ -1,23 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:vamoovego/shared/button.dart';
-import 'package:vamoovego/shared/input_container.dart';
-import 'package:vamoovego/shared/vamoo_color.dart';
+import 'package:go_router/go_router.dart';
 
-class SignInScreen extends StatefulWidget {
-  const SignInScreen({super.key});
+import '../../../shared/button.dart';
+import '../../../shared/input_container.dart';
+import '../../../shared/vamoo_color.dart';
+
+class SignUpScreen extends StatefulWidget {
+  const SignUpScreen({super.key});
 
   @override
-  State<SignInScreen> createState() => _SignInScreenState();
+  State<SignUpScreen> createState() => _SignUpScreenState();
 }
 
-class _SignInScreenState extends State<SignInScreen> {
+class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     // final width = MediaQuery.of(context).size.width;
     return Scaffold(
+      // appBar: AppBar(
+      //   leading: IconButton(
+      //     icon: const Icon(Icons.arrow_back, color: Colors.black),
+      //     onPressed: () => context.go('/sign-in'),
+      //   ),
+      // ),
       resizeToAvoidBottomInset: true,
       // backgroundColor: VamoovegoColor.primaryColor,
       backgroundColor: Color.fromRGBO(249, 249, 249, 1),
@@ -61,7 +71,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     height: height * 0.02,
                   ),
                   Text(
-                    'Sign In',
+                    'Sign Up',
                     style: TextStyle(
                       color: VamoovegoColor.primaryColor,
                       fontSize: 30,
@@ -105,17 +115,30 @@ class _SignInScreenState extends State<SignInScreen> {
                       SizedBox(
                         height: 20,
                       ),
+                      InputField(
+                        textEditingController: _confirmPasswordController,
+                        fillColor: Colors.white,
+                        obscure: true,
+                        label: ' Confirm Password',
+                        prefixWidget: Icon(Icons.lock),
+                        suffixWidget: IconButton(
+                            onPressed: () {},
+                            icon: Icon(Icons.visibility_off_outlined)),
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           Text(
-                            'Forgot your password?',
+                            'Already have an acount? Sign in',
                             style: TextStyle(
                                 color: VamoovegoColor.primaryColor,
                                 fontWeight: FontWeight.bold),
                           ),
                           IconButton(
-                              onPressed: () {},
+                              onPressed: () => context.go('/sign-in'),
                               icon: Icon(
                                 Icons.arrow_forward,
                                 color: VamoovegoColor.primaryColor,
@@ -125,7 +148,9 @@ class _SignInScreenState extends State<SignInScreen> {
                       SizedBox(
                         height: 50,
                       ),
-                      Button(buttonName: "Sign In", onTap: () {}),
+                      Button(
+                          buttonName: "Sign Up",
+                          onTap: () => context.go('/home')),
                     ],
                   ))
                 ],
