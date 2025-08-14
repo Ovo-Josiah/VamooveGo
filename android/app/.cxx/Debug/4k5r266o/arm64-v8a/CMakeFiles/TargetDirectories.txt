@@ -1,0 +1,2 @@
+C:/Users/User/Documents/dev/flutter_projects/VamooveGo/android/app/.cxx/Debug/4k5r266o/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/User/Documents/dev/flutter_projects/VamooveGo/android/app/.cxx/Debug/4k5r266o/arm64-v8a/CMakeFiles/rebuild_cache.dir
