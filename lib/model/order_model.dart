@@ -1,35 +1,29 @@
 class OrderModel {
-  String? name;
+  String? customerName;
   int? orderId;
-  DateTime? dateTime;
-  int? phoneNumber;
-  String? address;
-  Vendor? vendor;
+  DateTime? createdAt;
+  int? customerPhone;
+  String? customerAdd;
+  int? vendorId;
   Items items;
   double? deliveryFee;
   String? status;
-  String? PaymentRef;
-  double? price;
+  String? paymentRef;
+  double? totalPrice;
+  double? grandTotal;
 
   OrderModel(
-      this.PaymentRef,
-      this.address,
-      this.dateTime,
+      this.paymentRef,
+      this.customerAdd,
+      this.createdAt,
       this.deliveryFee,
       this.items,
-      this.name,
+      this.customerName,
       this.orderId,
-      this.phoneNumber,
+      this.customerPhone,
       this.status,
-      this.price,
-      this.vendor);
-}
-
-class Vendor {
-  String vendorName;
-  int vendorNo;
-
-  Vendor({required this.vendorName, required this.vendorNo});
+      this.totalPrice,
+      this.vendorId);
 }
 
 class Items {

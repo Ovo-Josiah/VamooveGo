@@ -1,21 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vamoovego/Screens/auth_screen/sign_in/sign_in_view_notifier.dart';
 import 'package:vamoovego/shared/button.dart';
-import 'package:vamoovego/shared/input_container.dart';
+// import 'package:vamoovego/shared/input_container.dart';
 import 'package:vamoovego/shared/vamoo_color.dart';
 
-class SignInScreen extends StatefulWidget {
+class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({super.key});
 
   @override
-  State<SignInScreen> createState() => _SignInScreenState();
+  ConsumerState<SignInScreen> createState() => _SignInScreenState();
 }
 
-class _SignInScreenState extends State<SignInScreen> {
+class _SignInScreenState extends ConsumerState<SignInScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
   @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final notifier = ref.watch(signInViewNotifierProvider);
+    final loading = notifier;
+
     final height = MediaQuery.of(context).size.height;
     // final width = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -62,7 +76,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     height: height * 0.02,
                   ),
                   Text(
-                    'Sign In',
+                    loading ? "Signing In" : 'Sign In',
                     style: TextStyle(
                       color: VamoovegoColor.primaryColor,
                       fontSize: 30,
@@ -73,85 +87,139 @@ class _SignInScreenState extends State<SignInScreen> {
                     height: height * 0.02,
                   ),
                   Form(
-                      child: Column(
-                    children: [
-                      SizedBox(height: 20),
-                      TextFormField(
-                        decoration: InputDecoration(
-                            label: Text('Email'),
-                            // labelStyle: TextStyle(
-                            //   color: Color.fromRGBO(155, 155, 155, 1),
-                            // ),
-                            hintText: 'Enter your email',
-                            filled: true,
-                            fillColor: Colors.white,
-                            prefixIcon: Icon(Icons.email),
-                            border: OutlineInputBorder(
-                                borderSide: BorderSide.none,
-                                borderRadius: BorderRadius.circular(10))),
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      InputField(
-                        textEditingController: _passwordController,
-                        fillColor: Colors.white,
-                        obscure: true,
-                        label: 'Password',
-                        prefixWidget: Icon(Icons.lock),
-                        suffixWidget: IconButton(
-                            onPressed: () {},
-                            icon: Icon(Icons.visibility_off_outlined)),
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Text(
-                            'Forgot your password?',
-                            style: TextStyle(
-                                color: VamoovegoColor.primaryColor,
-                                fontWeight: FontWeight.bold),
-                          ),
-                          IconButton(
-                              onPressed: () => context.go('/forgot-passowrd'),
-                              icon: Icon(
-                                Icons.arrow_forward,
-                                color: VamoovegoColor.primaryColor,
-                              )),
-                        ],
-                      ),
-                      SizedBox(
-                        height: 50,
-                      ),
-                      Button(
-                        buttonName: "Sign In",
-                        onTap: () => context.go('/home'),
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Don\'t have an account?',
-                            style: TextStyle(
-                                color: VamoovegoColor.primaryColor,
-                                fontWeight: FontWeight.bold),
-                          ),
-                          IconButton(
-                              onPressed: () => context.go('/sign-up'),
-                              icon: Icon(
-                                Icons.arrow_forward,
-                                color: VamoovegoColor.primaryColor,
-                              )),
-                        ],
-                      ),
-                    ],
-                  ))
+                      key: _formKey,
+                      child: loading
+                          ? Center(child: CircularProgressIndicator())
+                          : Column(
+                              children: [
+                                SizedBox(height: 20),
+                                TextFormField(
+                                  controller: _emailController,
+                                  keyboardType: TextInputType.emailAddress,
+                                  decoration: InputDecoration(
+                                    label: Text('Email'),
+                                    // labelStyle: TextStyle(
+                                    //   color: Color.fromRGBO(155, 155, 155, 1),
+                                    // ),
+                                    hintText: 'Enter your email',
+                                    filled: true,
+                                    fillColor: Colors.white,
+                                    prefixIcon: Icon(Icons.email),
+                                    border: OutlineInputBorder(
+                                      borderSide: BorderSide.none,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please enter your email';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                TextFormField(
+                                  controller: _passwordController,
+                                  obscureText: true,
+                                  decoration: InputDecoration(
+                                    label: Text('Password'),
+                                    // labelStyle: TextStyle(
+                                    //   color: Color.fromRGBO(155, 155, 155, 1),
+                                    // ),
+                                    hintText: 'Enter your email',
+                                    filled: true,
+                                    fillColor: Colors.white,
+                                    prefixIcon: Icon(Icons.lock),
+                                    suffixIcon: IconButton(
+                                        onPressed: () {},
+                                        icon: Icon(
+                                            Icons.visibility_off_outlined)),
+                                    border: OutlineInputBorder(
+                                      borderSide: BorderSide.none,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please enter your password';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                // InputField(
+                                //   textEditingController: _passwordController,
+                                //   fillColor: Colors.white,
+                                //   obscure: true,
+                                //   label: 'Password',
+                                //   prefixWidget: Icon(Icons.lock),
+                                //   suffixWidget: IconButton(
+                                //       onPressed: () {},
+                                //       icon: Icon(Icons.visibility_off_outlined)),
+                                // ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      'Forgot your password?',
+                                      style: TextStyle(
+                                          color: VamoovegoColor.primaryColor,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    IconButton(
+                                        onPressed: () =>
+                                            context.go('/forgot-passowrd'),
+                                        icon: Icon(
+                                          Icons.arrow_forward,
+                                          color: VamoovegoColor.primaryColor,
+                                        )),
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 50,
+                                ),
+                                Button(
+                                  loading: loading,
+                                  buttonName: 'Sign In',
+                                  onTap: () {
+                                    if (_formKey.currentState!.validate()) {
+                                      _formKey.currentState!.save();
+                                      ref
+                                          .read(signInViewNotifierProvider
+                                              .notifier)
+                                          .signInUser(() => context.go("/home"),
+                                              email: _emailController.text,
+                                              password:
+                                                  _passwordController.text);
+                                    }
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      'Don\'t have an account?',
+                                      style: TextStyle(
+                                          color: VamoovegoColor.primaryColor,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    IconButton(
+                                        onPressed: () => context.go('/sign-up'),
+                                        icon: Icon(
+                                          Icons.arrow_forward,
+                                          color: VamoovegoColor.primaryColor,
+                                        )),
+                                  ],
+                                ),
+                              ],
+                            ))
                 ],
               ),
             ),
